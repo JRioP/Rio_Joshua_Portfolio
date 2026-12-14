@@ -1,0 +1,47 @@
+---
+slug: "custom-pc-system-design"
+title: "Custom Desktop PC System Design & Thermal Tuning"
+description: "End-to-end desktop system architecture—from workload-driven component matching and PSU headroom planning to positive-pressure airflow, cable routing, BIOS/EXPO tuning, and load stress validation."
+date: 2026-10-15
+tags: ["System Architecture", "PC Assembly", "Airflow Design", "BIOS / XMP / EXPO", "Cable Management", "Thermal Validation"]
+category: "systems"
+discipline: "hardware"
+featured: false
+status: "completed"
+role: "Hardware Systems Architect"
+contributions:
+  - "Workload-based CPU/GPU/RAM bottleneck & compatibility analysis"
+  - "PSU wattage headroom & rail-stability sizing"
+  - "Positive-pressure chassis airflow & fan-curve mapping"
+  - "Clean modular cable routing & BIOS/XMP/EXPO tuning"
+systemSpecs:
+  - label: "Design Focus"
+    value: "Workstation & Gaming Rig Architecture"
+  - label: "Thermal Strategy"
+    value: "Positive-Pressure Intake + Custom Fan Curves"
+  - label: "Firmware Tuning"
+    value: "XMP / EXPO Profiles, Resizable BAR, PBO / Undervolting"
+  - label: "Validation Suite"
+    value: "CPU/GPU Thermal & Power Stability Stress Testing"
+---
+
+## Overview
+
+Building a reliable desktop system is more than snapping parts into a motherboard. Every build starts as a **system design problem**: balancing compute performance, memory bandwidth, power delivery headroom, acoustic profile, and thermal dissipation within a strict budget.
+
+I design and assemble custom desktop PCs for development workstations, content creation, and gaming—ensuring zero thermal bottlenecks, clean serviceability, and verified stability under sustained load.
+
+## System Design Process
+
+### 1. Workload Profiling & Component Matching
+- **Bottleneck Prevention:** Paired CPU PCIe lane count, VRM phase capacity, and dual-channel memory kits (tightened timings) to the target workload so neither compute nor I/O starves.
+- **Physical Clearance Verification:** Checked GPU length, CPU cooler height, RAM heat-spreader clearance, and radiator mounting tolerances before ordering parts.
+
+### 2. Power Delivery & Airflow Architecture
+- **PSU Headroom:** Sized power supplies with 25–35% transient-spike headroom above peak combined CPU + GPU draw.
+- **Positive-Pressure Airflow:** Configured front/bottom filtered intake capacity slightly above rear/top exhaust to keep ambient dust out while maintaining steady laminar flow across VRMs, NVMe drives, and GPU heatsinks.
+- **Cable Management:** Routed EPS, 24-pin ATX, and PCIe power runs behind the motherboard tray with dedicated service loops for clean airflow and easy future upgrades.
+
+### 3. Firmware & Thermal Validation
+- **BIOS Configuration:** Enabled XMP/EXPO memory profiles, Resizable BAR, fan-stop/hysteresis curves, and conservative undervolt/power-limit tuning where appropriate.
+- **Stress & Thermal Testing:** Validated sustained multi-core CPU temperatures, GPU hotspot deltas, and memory stability before handoff.

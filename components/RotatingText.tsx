@@ -9,7 +9,7 @@ const ROTATING_TEXTS = [
   "an AI Enthusiast.",
   "a Hardware & Systems Builder.",
   "a Problem Solver.",
-  "a WordPress Developer.",
+  "a Freelance WordPress Developer.",
   "a Technology Enthusiast."
 ];
 

@@ -1,6 +1,6 @@
 // app/resume/page.tsx
 import type { Metadata } from "next";
-import ResumeViewerClient from "@/components/resumeviewer/ResumeViewerClient";
+import ResumeViewerClient from "@/components/resumeViewer/ResumeViewerClient";
 
 export const metadata: Metadata = {
   title: "Resume",

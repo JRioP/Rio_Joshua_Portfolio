@@ -112,7 +112,7 @@ const EXPERIENCES: ExperienceItem[] = [
     id: "smplfy-labs",
     shortName: "Smplfy Labs",
     company: "Smplfy Creative Labs",
-    role: "WordPress Developer",
+    role: "Freelance WordPress Developer",
     type: "Client Development",
     period: "2023",
     yearLabel: "YEAR",
@@ -133,7 +133,7 @@ const EXPERIENCES: ExperienceItem[] = [
     bullets: [
       {
         lead: "LGU Public Portal Delivery:",
-        text: "Built and launched an end-to-end Local Government Unit (LGU) public portal from scratch using WordPress and Elementor, giving thousands of municipal residents digital access to civic services and official records.",
+        text: "Helped launched an end-to-end Local Government Unit (LGU) public portal from scratch using WordPress and Elementor, giving thousands of municipal residents digital access to civic services and official records.",
       },
       {
         lead: "Stakeholder Discovery & Requirements:",

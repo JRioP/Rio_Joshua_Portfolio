@@ -9,125 +9,317 @@ interface ProjectCardProps {
   showFocus?: boolean;
 }
 
+function ScreenshotSlot({
+  src,
+  alt,
+  placeholderLabel,
+  available,
+}: {
+  src: string;
+  alt: string;
+  placeholderLabel: string;
+  available?: boolean;
+}) {
+  if (available) {
+    return (
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+        className="object-cover object-top"
+      />
+    );
+  }
+
+  return (
+    <div className="w-full h-full flex flex-col items-center justify-center p-2 text-center bg-[#121214]">
+      <span className="font-mono text-[10px] text-[#60A5FA] uppercase tracking-wider mb-1">
+        Screenshot Pending
+      </span>
+      <span className="font-mono text-[10px] text-[#B9B9C0] leading-tight">
+        {placeholderLabel}
+      </span>
+    </div>
+  );
+}
+
+function ProjectThumbnail({ project }: { project: Project }) {
+  const available = project.availableImages ?? {};
+  const variant = project.thumbnailVariant;
+
+  if (variant === "phones") {
+    const phones = [
+      {
+        src: "/images/projects/roadrescue-home.png",
+        alt: "RoadRescue mobile app home screen",
+        label: "Home",
+        placeholder: "roadrescue-home.png — Full home screen",
+        highlight: false,
+      },
+      {
+        src: "/images/projects/roadrescue-tracking.png",
+        alt: "RoadRescue live GPS tracking map screen",
+        label: "Tracking",
+        placeholder: "roadrescue-tracking.png — Live tracking map",
+        highlight: true,
+      },
+      {
+        src: "/images/projects/roadrescue-payment.png",
+        alt: "RoadRescue secure payment screen",
+        label: "Payment",
+        placeholder: "roadrescue-payment.png — Payment screen",
+        highlight: false,
+      },
+    ];
+
+    return (
+      <div className="w-full h-[240px] bg-[#111113] border-b border-[#2A2A2E] px-3 py-4 flex items-center justify-center gap-2.5 overflow-hidden">
+        {phones.map((phone) => (
+          <div
+            key={phone.src}
+            className={`relative flex-1 max-w-[104px] h-full rounded-[18px] overflow-hidden bg-[#18181B] flex flex-col border-2 ${
+              phone.highlight
+                ? "border-[#2563EB] shadow-[0_0_20px_rgba(37,99,235,0.28)] scale-[1.03]"
+                : "border-[#2A2A2E]"
+            }`}
+          >
+            <div className="h-3 bg-[#1F1F23] border-b border-[#2A2A2E] flex items-center justify-center shrink-0">
+              <span className="w-6 h-1 rounded-full bg-[#3F3F46]" />
+            </div>
+            <div className="relative flex-1 w-full">
+              <ScreenshotSlot
+                src={phone.src}
+                alt={phone.alt}
+                placeholderLabel={phone.label}
+                available={available[phone.src]}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (variant === "browser") {
+    const src = project.coverImage ?? "/images/projects/mayo-cover.png";
+    return (
+      <div className="w-full h-[240px] bg-[#111113] border-b border-[#2A2A2E] p-3.5 flex flex-col overflow-hidden">
+        <div className="w-full h-full rounded-xl border border-[#2A2A2E] bg-[#18181B] overflow-hidden flex flex-col shadow-inner">
+          <div className="h-7 px-3 bg-[#1E1E22] border-b border-[#2A2A2E] flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#3F3F46]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#3F3F46]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#3F3F46]" />
+            </div>
+            <div className="flex-1 mx-2 h-4 rounded bg-[#141417] border border-[#2A2A2E] flex items-center px-2">
+              <span className="font-mono text-[10px] text-[#B9B9C0] truncate">
+                mayogroup.biz
+              </span>
+            </div>
+          </div>
+          <div className="relative flex-1 w-full">
+            <ScreenshotSlot
+              src={src}
+              alt="Live MaYo Holdings corporate website homepage"
+              placeholderLabel="mayo-home.png — Live site screenshot"
+              available={available[src]}
+            />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === "terminal") {
+    const src = project.coverImage ?? "/images/projects/maillaunch.png";
+    return (
+      <div className="w-full h-[240px] bg-[#111113] border-b border-[#2A2A2E] p-3.5 flex flex-col overflow-hidden">
+        <div className="w-full h-full rounded-xl border border-[#2A2A2E] bg-[#0D0D0F] overflow-hidden flex flex-col">
+          <div className="h-7 px-3 bg-[#1A1A1E] border-b border-[#2A2A2E] flex items-center justify-between shrink-0">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#3F3F46]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#3F3F46]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#3F3F46]" />
+            </div>
+            <span className="font-mono text-[10px] text-[#B9B9C0]">
+              maillaunch — cli
+            </span>
+            <span className="w-6" />
+          </div>
+          <div className="relative flex-1 w-full">
+            <ScreenshotSlot
+              src={src}
+              alt="MailLaunch CLI command menu in terminal"
+              placeholderLabel="maillaunch-cli.png — Command menu"
+              available={available[src]}
+            />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === "chatbot") {
+    const src = "/images/projects/chatbot-widget.png";
+    return (
+      <div className="w-full h-[240px] bg-[#111113] border-b border-[#2A2A2E] p-3.5 flex flex-col overflow-hidden">
+        <div className="w-full h-full rounded-xl border border-[#2A2A2E] bg-[#18181B] overflow-hidden flex flex-col">
+          <div className="h-7 px-3 bg-[#1E1E22] border-b border-[#2A2A2E] flex items-center justify-between shrink-0">
+            <span className="font-mono text-[10px] text-[#60A5FA]">
+              RAG Assistant
+            </span>
+            <span className="w-2 h-2 rounded-full bg-[#2563EB]" />
+          </div>
+          <div className="relative flex-1 w-full">
+            <ScreenshotSlot
+              src={src}
+              alt="Python RAG Chatbot widget showing a real question and answer"
+              placeholderLabel="chatbot-widget.png — Chat Q&A screenshot"
+              available={available[src]}
+            />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!project.coverImage) {
+    return null;
+  }
+
+  return (
+    <div className="relative w-full h-[240px] bg-[#111113] border-b border-[#2A2A2E] overflow-hidden">
+      <Image
+        src={project.coverImage}
+        alt={project.title}
+        fill
+        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+        className="object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
+      />
+    </div>
+  );
+}
+
 export default function ProjectCard({
   project,
   layout = "grid",
   showFocus = false,
 }: ProjectCardProps) {
   const isSpotlight = layout === "spotlight";
+  const isHardware = project.discipline === "hardware";
 
-  // Build category + role line matching user design (e.g. "WEB · FULL STACK DEVELOPER")
-  const roleText = project.role || (project.category === "web" ? "Full Stack Developer" : "Software Engineer");
+  const roleText =
+    project.role ||
+    (isHardware
+      ? "Hardware Systems Engineer"
+      : project.category === "web"
+        ? "Full Stack Developer"
+        : "Software Engineer");
   const categoryRoleString = `${project.category} · ${roleText}`;
+  const visibleTags = project.tags.slice(0, 5);
+  const showCapstoneBadge = project.badge === "Best in Capstone";
+
+  const hasSecondary = Boolean(project.liveUrl || project.githubUrl);
+  const liveLabel = project.slug === "mayo-holdings" ? "Visit Site" : "Live Demo";
 
   return (
-    <div
-      className={`group bg-neutral-900/90 border border-neutral-800/90 rounded-2xl sm:rounded-3xl overflow-hidden hover:border-neutral-700 transition-all duration-300 flex flex-col ${
+    <article
+      className={`group bg-[#161618] border border-[#2A2A2E] rounded-2xl overflow-hidden hover:border-[#3F3F46] transition-colors duration-200 flex flex-col ${
         isSpotlight ? "lg:flex-row lg:items-stretch" : ""
       }`}
     >
-      {/* Cover Image / Thumbnail */}
-      {project.coverImage && (
-        <div
-          className={`relative bg-neutral-800/80 overflow-hidden ${
-            isSpotlight
-              ? "w-full lg:w-5/12 min-h-[260px] lg:min-h-full"
-              : "w-full h-48 sm:h-52"
-          }`}
-        >
-          <Image
-            src={project.coverImage}
-            alt={project.title}
-            fill
-            sizes={
-              isSpotlight
-                ? "(max-width: 1024px) 100vw, 45vw"
-                : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            }
-            className="object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-transparent to-transparent opacity-60" />
+      {/* 1. Thumbnail (240px, software cards only) */}
+      {!isHardware && (
+        <div className={isSpotlight ? "w-full lg:w-5/12 shrink-0" : "w-full"}>
+          <ProjectThumbnail project={project} />
         </div>
       )}
 
       {/* Main Content Body */}
-      <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between">
-        <div>
-          {/* Top Bar: CATEGORY — ROLE + Status Badge */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-            <span className="font-mono text-xs sm:text-[13px] font-bold text-accent-500 uppercase tracking-wider">
-              {categoryRoleString}
+      <div className="p-6 flex flex-col flex-1">
+        {/* 2. Role Line (+ Best in Capstone badge on RoadRescue only) */}
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span className="font-mono text-xs font-semibold text-[#60A5FA] uppercase tracking-wider">
+            {categoryRoleString}
+          </span>
+
+          {showCapstoneBadge && (
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold text-amber-300 bg-amber-500/15 border border-amber-400/30">
+              Best in Capstone
             </span>
-
-            {/* Badges: In Progress / Latest / Featured */}
-            {project.status === "in-progress" || project.status === "wip" ? (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium text-amber-300 bg-amber-400/10 border border-amber-400/25">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-                In Progress
-              </span>
-            ) : project.badge ? (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-400/10 border border-emerald-400/25">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                {project.badge}
-              </span>
-            ) : project.featured ? (
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium text-accent-400 bg-accent-500/10 border border-accent-400/20">
-                Featured
-              </span>
-            ) : null}
-          </div>
-
-          {/* Title: Display Syne Font in Vibrant Accent Blue */}
-          <h3 className="font-display text-2xl sm:text-3xl lg:text-[32px] font-bold tracking-tight text-accent-500 group-hover:text-accent-hover transition-colors mb-3 leading-snug">
-            <Link href={`/projects/${project.slug}`}>
-              {project.title}
-            </Link>
-          </h3>
-
-          {/* Description */}
-          <p className="text-neutral-300 text-sm sm:text-base leading-relaxed mb-6">
-            {project.description}
-          </p>
-
-          {/* Current Focus Box (optional) */}
-          {showFocus && project.currentFocus && (
-            <div className="p-4 rounded-xl bg-neutral-950/70 border border-neutral-800/80 mb-6">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="w-2 h-2 rounded-full bg-accent-500" />
-                <span className="font-mono text-xs font-semibold text-neutral-200 uppercase tracking-wider">
-                  Current Focus &amp; Milestones
-                </span>
-              </div>
-              <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed pl-4 border-l border-neutral-800">
-                {project.currentFocus}
-              </p>
-            </div>
           )}
-
-          {/* Tech Stack Badges */}
-          <div className="flex flex-wrap gap-2 mb-8">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="font-mono text-xs px-3 py-1 rounded-lg bg-neutral-800/80 text-neutral-200 border border-neutral-750 hover:border-neutral-600 transition-colors"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
         </div>
 
-        {/* Action Buttons with Divider */}
-        <div className="flex flex-col sm:flex-row gap-2.5 pt-5 border-t border-neutral-800/80 mt-auto">
-          {/* Primary: Read Case Study */}
+        {/* 3. Title (body font, weight 800, ~26px) */}
+        <h3 className="font-sans font-extrabold text-[26px] leading-snug tracking-tight text-[#F4F4F2] mb-2.5">
+          <Link
+            href={`/projects/${project.slug}`}
+            className="hover:text-[#60A5FA] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] rounded"
+          >
+            {project.title}
+          </Link>
+        </h3>
+
+        {/* 4. Description */}
+        <p className="text-[#B9B9C0] text-sm sm:text-[15px] leading-relaxed mb-5">
+          {project.description}
+        </p>
+
+        {/* Optional Current Focus Box (used on Home spotlight) */}
+        {showFocus && project.currentFocus && (
+          <div className="p-3.5 rounded-xl bg-[#111113] border border-[#2A2A2E] mb-5">
+            <span className="font-mono text-[11px] font-semibold text-[#F4F4F2] uppercase tracking-wider block mb-1">
+              Current Focus &amp; Milestones
+            </span>
+            <p className="text-[#B9B9C0] text-xs sm:text-sm leading-relaxed">
+              {project.currentFocus}
+            </p>
+          </div>
+        )}
+
+        {/* 5. Metrics (MaYo only, 3 columns) */}
+        {project.metrics && project.metrics.length > 0 && (
+          <div className="grid grid-cols-3 gap-2.5 p-3.5 rounded-xl bg-[#111113] border border-[#2A2A2E] mb-5">
+            {project.metrics.map((metric) => (
+              <div key={metric.label} className="min-w-0">
+                <div className="font-sans font-extrabold text-base sm:text-lg text-[#F4F4F2] leading-tight">
+                  {metric.value}
+                </div>
+                <div className="font-mono text-[11px] text-[#B9B9C0] leading-tight mt-1">
+                  {metric.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* 6. Tags (max 5, #232327 background, no white border) */}
+        <div className="flex flex-wrap gap-2 mb-6">
+          {visibleTags.map((tag) => (
+            <span
+              key={tag}
+              className="font-mono text-xs px-3 py-1 rounded-lg bg-[#232327] text-[#B9B9C0]"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        {/* 7. Buttons pinned to bottom (equal width, >=44px, visible keyboard focus) */}
+        <div
+          className={`mt-auto pt-4 border-t border-[#2A2A2E] grid gap-2.5 ${
+            hasSecondary ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"
+          }`}
+        >
           <Link
             href={`/projects/${project.slug}`}
             aria-label={`Read case study for ${project.title}`}
-            className="flex-1 text-center font-sans font-semibold text-sm px-5 py-3 rounded-xl bg-accent-500 hover:bg-accent-hover text-white active:scale-[0.98] transition-all duration-200 shadow-[0_2px_10px_rgba(59,130,246,0.3)] hover:shadow-[0_4px_20px_rgba(59,130,246,0.45)] border border-blue-400/30 flex items-center justify-center gap-2 min-h-[44px] group/btn"
+            className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-sans font-semibold text-sm flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161618]"
           >
             <span>Case Study</span>
             <svg
-              className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-1 text-blue-100"
+              className="w-4 h-4"
               viewBox="0 0 16 16"
               fill="none"
               aria-hidden="true"
@@ -142,16 +334,15 @@ export default function ProjectCard({
             </svg>
           </Link>
 
-          {/* Secondary: Live Demo or GitHub */}
           {project.liveUrl ? (
             <ProjectLiveLink
               href={project.liveUrl}
-              aria-label={`View live demo of ${project.title}`}
-              className="flex-1 text-center font-sans font-semibold text-sm px-5 py-3 rounded-xl border border-neutral-700/80 bg-neutral-800/70 hover:bg-neutral-800 text-neutral-200 hover:text-white hover:border-neutral-600 active:scale-[0.98] transition-all duration-200 shadow-sm flex items-center justify-center gap-2 min-h-[44px] group/sec"
+              aria-label={`${liveLabel} for ${project.title}`}
+              className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[#3F3F46] bg-transparent hover:bg-[#232327] text-[#F4F4F2] font-sans font-semibold text-sm flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161618]"
             >
-              <span>Live Demo</span>
+              <span>{liveLabel}</span>
               <svg
-                className="w-4 h-4 text-neutral-400 group-hover/sec:text-neutral-200 transition-colors"
+                className="w-4 h-4 text-[#B9B9C0]"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -160,9 +351,9 @@ export default function ProjectCard({
                 strokeLinejoin="round"
                 aria-hidden="true"
               >
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
               </svg>
             </ProjectLiveLink>
           ) : project.githubUrl ? (
@@ -171,11 +362,12 @@ export default function ProjectCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View source code for ${project.title} on GitHub`}
-              className="flex-1 text-center font-sans font-semibold text-sm px-5 py-3 rounded-xl border border-neutral-700/80 bg-neutral-800/70 hover:bg-neutral-800 text-neutral-200 hover:text-white hover:border-neutral-600 active:scale-[0.98] transition-all duration-200 shadow-sm flex items-center justify-center gap-2 min-h-[44px] group/sec"
+              className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[#3F3F46] bg-transparent hover:bg-[#232327] text-[#F4F4F2] font-sans font-semibold text-sm flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161618]"
             >
               <svg
-                className="w-4 h-4 text-neutral-400 group-hover/sec:text-neutral-200 transition-colors fill-current"
+                className="w-4 h-4 text-[#B9B9C0]"
                 viewBox="0 0 24 24"
+                fill="currentColor"
                 aria-hidden="true"
               >
                 <path
@@ -189,7 +381,6 @@ export default function ProjectCard({
           ) : null}
         </div>
       </div>
-    </div>
+    </article>
   );
 }
-

@@ -2,10 +2,10 @@ import Image from "next/image";
 import { getProjects, getInProgressProjects } from "@/lib/projects";
 import { RotatingText } from "@/components/RotatingText";
 import ContactForm from "@/components/ui/ContactForm";
-import ExperienceSection from "@/components/ui/ExperienceSection";
-import CurrentProjectsSection from "@/components/ui/CurrentProjectsSection";
+import ExperienceSection from "@/components/sections/ExperienceSection";
+import CurrentProjectsSection from "@/components/sections/CurrentProjectsSection";
 import ProjectCard from "@/components/projects/ProjectCard";
-import FadeIn from "@/components/ui/animations/fadeIn";
+import FadeIn from "@/components/ui/animations/FadeIn";
 import { TechStackCard } from "@/components/techStackCard/TechStackCard";
 
 export default function Home() {

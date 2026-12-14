@@ -2,8 +2,8 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import { GROUPED_TECH_STACK } from "@/lib/tech-stack";
-import { GROUPED_CERTIFICATE } from "@/lib/certications";
-import FadeIn from "@/components/ui/animations/fadeIn";
+import { GROUPED_CERTIFICATE } from "@/lib/certifications";
+import FadeIn from "@/components/ui/animations/FadeIn";
 import CertificateCarousel from "@/components/ui/CertificateCarousel";
 
 export const metadata: Metadata = {

@@ -1,4 +1,4 @@
-import FadeIn from "@/components/ui/animations/fadeIn";
+import FadeIn from "@/components/ui/animations/FadeIn";
 import type { Project } from "@/lib/projects";
 import ProjectCard from "@/components/projects/ProjectCard";
 
