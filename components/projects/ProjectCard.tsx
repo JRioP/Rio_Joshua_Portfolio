@@ -102,7 +102,7 @@ function ProjectThumbnail({ project }: { project: Project }) {
   }
 
   if (variant === "browser") {
-    const src = "/images/projects/mayo-home.png";
+    const src = project.coverImage ?? "/images/projects/mayo-cover.png";
     return (
       <div className="w-full h-[240px] bg-[#111113] border-b border-[#2A2A2E] p-3.5 flex flex-col overflow-hidden">
         <div className="w-full h-full rounded-xl border border-[#2A2A2E] bg-[#18181B] overflow-hidden flex flex-col shadow-inner">
