@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { clsx } from "clsx";
-import MenuToggle from "@/components/ui/menuToggle";
+import MenuToggle from "@/components/ui/MenuToggle";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { FloatingChat } from "../chatFunctions/FloatingChat";
 import { Suspense } from "react";

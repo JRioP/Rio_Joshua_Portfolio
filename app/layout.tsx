@@ -8,7 +8,7 @@ import { ThemeProvider } from "@/components/themes/ThemeProvider";
 import { THEME_SCRIPT } from "@/components/themes/ThemeScript";
 import { CookieConsentProvider } from "@/components/consentBanner/CookieConsentProvider";
 import { CookieConsentBanner } from "@/components/consentBanner/CookieConsentBanner";
-import { ConditionalAnalytics } from "@/components/ConditionalAnalytics";
+import { ConditionalAnalytics } from "@/components/conditionalAnalytics";
 import CustomCursor from "@/components/ui/CustomCursor";
 
 const gibed = localFont({
