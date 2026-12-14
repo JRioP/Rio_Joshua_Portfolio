@@ -77,6 +77,54 @@ export default async function CaseStudyPage({
             </span>
           ))}
         </div>
+
+        {(project.contributions?.length || project.systemSpecs?.length) && (
+          <div className="mt-8 p-6 rounded-2xl bg-neutral-900/80 border border-neutral-800 space-y-6">
+            {project.contributions && project.contributions.length > 0 && (
+              <div>
+                <h2 className="font-mono text-xs uppercase tracking-widest text-accent-500 font-semibold mb-3">
+                  What I Designed &amp; Built
+                </h2>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {project.contributions.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm text-neutral-200 leading-relaxed"
+                    >
+                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent-500 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {project.systemSpecs && project.systemSpecs.length > 0 && (
+              <div
+                className={
+                  project.contributions?.length ? "pt-5 border-t border-neutral-800/80" : ""
+                }
+              >
+                <h2 className="font-mono text-xs uppercase tracking-widest text-amber-400 font-semibold mb-3">
+                  System Specifications
+                </h2>
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {project.systemSpecs.map((spec) => (
+                    <div
+                      key={spec.label}
+                      className="p-3 rounded-xl bg-neutral-950/60 border border-neutral-800/70"
+                    >
+                      <dt className="font-mono text-[11px] uppercase tracking-wider text-neutral-400 mb-1">
+                        {spec.label}
+                      </dt>
+                      <dd className="text-sm font-medium text-neutral-100">{spec.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
+          </div>
+        )}
       </header>
 
       <div className="prose max-w-none 
