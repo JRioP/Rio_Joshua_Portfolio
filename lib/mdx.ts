@@ -50,7 +50,7 @@ const SCREENSHOT_FILES: Record<ThumbnailVariant, string[]> = {
     "/images/projects/roadrescue-payment.png",
   ],
   browser: ["/images/projects/mayo-cover.png"],
-  terminal: ["/images/projects/maillaunch-cli.png"],
+  terminal: ["/images/projects/maillaunch.png"],
   chatbot: ["/images/projects/chatbot-widget.png"],
 };
 

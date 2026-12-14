@@ -132,7 +132,7 @@ function ProjectThumbnail({ project }: { project: Project }) {
   }
 
   if (variant === "terminal") {
-    const src = "/images/projects/maillaunch-cli.png";
+    const src = project.coverImage ?? "/images/projects/maillaunch.png";
     return (
       <div className="w-full h-[240px] bg-[#111113] border-b border-[#2A2A2E] p-3.5 flex flex-col overflow-hidden">
         <div className="w-full h-full rounded-xl border border-[#2A2A2E] bg-[#0D0D0F] overflow-hidden flex flex-col">
