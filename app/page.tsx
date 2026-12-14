@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { getProjects, getInProgressProjects } from "@/lib/projects";
-import { RotatingText } from "@/components/rotatingText";
+import { RotatingText } from "@/components/RotatingText";
 import ContactForm from "@/components/ui/ContactForm";
-import ExperienceSection from "@/components/sections/experienceSection";
-import CurrentProjectsSection from "@/components/sections/currentProjectsSection";
+import ExperienceSection from "@/components/sections/ExperienceSection";
+import CurrentProjectsSection from "@/components/sections/CurrentProjectsSection";
 import ProjectCard from "@/components/projects/ProjectCard";
 import FadeIn from "@/components/ui/animations/FadeIn";
 import { TechStackCard } from "@/components/techStackCard/TechStackCard";
